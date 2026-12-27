@@ -39,7 +39,7 @@ st.divider()
 st.header("🛒 Your Cart - My Order")
 
 if len(st.session_state.cart) == 0:
-    st.info("Cart eka empty! Uda kema ekak Add karanna 👆")
+    st.info("Cart eka empty!👆")
 else:
     total = 0
     for name, data in st.session_state.cart.items():
@@ -64,7 +64,7 @@ else:
     st.markdown(f"## 🧾 Grand Total: {grand_total} AED")
     
     name_input = st.text_input("Your Name:")
-    if st.button("✅ Place Order - Order Karanna"):
+    if st.button("✅ Place Order "):
         if name_input == "":
             st.warning("Please type your name first!")
         else:
