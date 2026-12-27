@@ -1,21 +1,11 @@
 import streamlit as st
 
-st.set_page_config(page_title="KFC Smart AI", page_icon="🍗", layout="wide")
+st.set_page_config(page_title="KFC Smart AI", page_icon="🍗", layout="centered")
 
-# --- PATA + PEHEDILI AKURU ---
-st.markdown("""
-<style>
-.stApp { background-color: #FFE8E8; }
-h1 { color: #E4002B !important; text-align: center; font-size: 45px !important; font-weight: 900 !important; }
-h3 { color: #000000 !important; font-size: 22px !important; font-weight: 800 !important; }
-p { color: #333333 !important; font-size: 17px !important; font-weight: 600 !important; }
-</style>
-""", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align:center; color:#E4002B;'>🍗 KFC SMART AI</h1>", unsafe_allow_html=True)
+st.markdown("<h3 style='text-align:center;'>KFC Dubai | Order in 30 Seconds! 🔥</h3>", unsafe_allow_html=True)
 
-st.title("🍗 KFC SMART AI")
-st.markdown("<h3 style='text-align:center; color:#000;'>KFC Dubai | Order in 30 Seconds! 🔥</h3>", unsafe_allow_html=True)
-
-st.header("🍔 Our Menu - Lassana Photos")
+st.header("🍔 Our Menu")
 
 menu = [
     {"name": "Zinger Burger", "price": 19, "desc": "Crispy Spicy Chicken + Mayo", "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80"},
@@ -26,18 +16,13 @@ menu = [
     {"name": "Crispy Fries", "price": 9, "desc": "Golden Crispy Fries", "img": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80"},
 ]
 
-cols = st.columns(3)
-for i, item in enumerate(menu):
-    with cols[i % 3]:
-        st.markdown(f"""
-        <div style="background-color:white; padding:12px; border-radius:20px; text-align:center; box-shadow: 0px 4px 15px rgba(0,0,0,0.15);">
-            <img src="{item['img']}" style="width:100%; height:180px; object-fit:cover; border-radius:15px;">
-            <h3>{item['name']}</h3>
-            <p>{item['desc']}</p>
-            <p style="color:#E4002B !important; font-size:20px !important;">💰 {item['price']} AED</p>
-        </div>
-        <br>
-        """, unsafe_allow_html=True)
+for item in menu:
+    with st.container(border=True):
+        st.image(item["img"], use_container_width=True)
+        st.subheader(item["name"])
+        st.write(item["desc"])
+        st.markdown(f"### 💰 {item['price']} AED")
+    st.write("")
 
 st.divider()
 st.header("🤖 AI Chatbot")
