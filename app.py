@@ -6,8 +6,13 @@ st.set_page_config(page_title="KFC Smart AI", page_icon="🍗", layout="centered
 if "cart" not in st.session_state:
     st.session_state.cart = {}
 
-st.markdown("<h1 style='text-align:center; color:#E4002B;'>🍗 KFC SMART AI</h1>", unsafe_allow_html=True)
-st.markdown("<h3 style='text-align:center;'>KFC Dubai | Order in 30 Seconds! 🔥</h3>", unsafe_allow_html=True)
+st.markdown("""
+<div style="background: linear-gradient(90deg, #E4002B, #FF6B00); padding: 25px; border-radius: 20px; text-align: center; box-shadow: 0px 4px 15px rgba(0,0,0,0.3);">
+    <h1 style="color: white; font-size: 42px; margin: 0px;">🍗 KFC SMART AI</h1>
+    <p style="color: #FFE600; font-size: 20px; font-weight: bold; margin: 5px;">⭐ KFC DUBAI | ORDER IN 30 SECONDS! 🛵💨</p>
+    <p style="color: white; font-size: 14px; margin: 0px;">AI Food Assistant • Hot & Crispy • Fresh & Fast</p>
+</div>
+""", unsafe_allow_html=True)
 
 menu = [
     {"name": "Zinger Burger", "price": 19, "desc": "Crispy Spicy Chicken + Mayo", "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80"},
