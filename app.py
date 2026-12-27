@@ -2,10 +2,12 @@ import streamlit as st
 
 st.set_page_config(page_title="KFC Smart AI", page_icon="🍗", layout="centered")
 
+# Cart eka hadanna
+if "cart" not in st.session_state:
+    st.session_state.cart = {}
+
 st.markdown("<h1 style='text-align:center; color:#E4002B;'>🍗 KFC SMART AI</h1>", unsafe_allow_html=True)
 st.markdown("<h3 style='text-align:center;'>KFC Dubai | Order in 30 Seconds! 🔥</h3>", unsafe_allow_html=True)
-
-st.header("🍔 Our Menu")
 
 menu = [
     {"name": "Zinger Burger", "price": 19, "desc": "Crispy Spicy Chicken + Mayo", "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80"},
@@ -16,13 +18,59 @@ menu = [
     {"name": "Crispy Fries", "price": 9, "desc": "Golden Crispy Fries", "img": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80"},
 ]
 
+st.header("🍔 Our Menu - Tap to Add!")
+
 for item in menu:
     with st.container(border=True):
         st.image(item["img"], use_container_width=True)
         st.subheader(item["name"])
         st.write(item["desc"])
         st.markdown(f"### 💰 {item['price']} AED")
-    st.write("")
+        if st.button(f"➕ Add {item['name']} to Cart", key=f"add_{item['name']}"):
+            if item["name"] in st.session_state.cart:
+                st.session_state.cart[item["name"]]["qty"] += 1
+            else:
+                st.session_state.cart[item["name"]] = {"price": item["price"], "qty": 1}
+            st.success(f"{item['name']} added! ✅")
+            st.rerun()
+
+# --- CART + TOTAL BILL ---
+st.divider()
+st.header("🛒 Your Cart - My Order")
+
+if len(st.session_state.cart) == 0:
+    st.info("Cart eka empty! Uda kema ekak Add karanna 👆")
+else:
+    total = 0
+    for name, data in st.session_state.cart.items():
+        subtotal = data["price"] * data["qty"]
+        total += subtotal
+        col1, col2, col3 = st.columns([3,1,1])
+        with col1:
+            st.write(f"**{name}** x {data['qty']}")
+        with col2:
+            st.write(f"{subtotal} AED")
+        with col3:
+            if st.button("❌", key=f"del_{name}"):
+                del st.session_state.cart[name]
+                st.rerun()
+    
+    delivery = 5
+    grand_total = total + delivery
+    
+    st.markdown("---")
+    st.write(f"Food Total: {total} AED")
+    st.write(f"Delivery Fee: {delivery} AED")
+    st.markdown(f"## 🧾 Grand Total: {grand_total} AED")
+    
+    name_input = st.text_input("Your Name:")
+    if st.button("✅ Place Order - Order Karanna"):
+        if name_input == "":
+            st.warning("Please type your name first!")
+        else:
+            st.balloons()
+            st.success(f"Thank you {name_input}! 🎉 Your order is confirmed! Delivery in 30 mins! 🛵")
+            st.session_state.cart = {}
 
 st.divider()
 st.header("🤖 AI Chatbot")
