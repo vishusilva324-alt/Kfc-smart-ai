@@ -1,51 +1,64 @@
 import streamlit as st
-import pandas as pd
 
-st.set_page_config(page_title="KFC Smart AI", page_icon="🍗")
+st.set_page_config(page_title="KFC Smart AI", page_icon="🍗", layout="wide")
+
 st.title("🍗 KFC Smart AI - AI Food Assistant")
-st.write("KFC Dubai | Order in 30 seconds")
+st.write("KFC Dubai | Order in 30 Seconds!")
 
+st.header("🍔 KFC Menu")
+
+# Menu with pictures
 menu = [
-    {"Item": "Zinger Burger", "Price": 19, "Type": "Spicy"},
-    {"Item": "Spicy Wings (4 pc)", "Price": 18, "Type": "Spicy"},
-    {"Item": "Strips (3 pc)", "Price": 16, "Type": "Mild"},
-    {"Item": "Family Bucket (9 pc)", "Price": 79, "Type": "Family"},
-    {"Item": "Twister", "Price": 15, "Type": "Budget"},
-    {"Item": "Pepsi Cold Drink", "Price": 6, "Type": "Drink"},
+    {"name": "Zinger Burger", "price": 19, "type": "Spicy", "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
+    {"name": "Spicy Wings (4 pc)", "price": 18, "type": "Spicy", "img": "https://images.unsplash.com/photo-1608039755401-742074f0548d?w=400"},
+    {"name": "Twister Wrap", "price": 16, "type": "Mild", "img": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400"},
+    {"name": "Family Bucket (9 pc)", "price": 79, "type": "Family", "img": "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400"},
+    {"name": "Pepsi Cold Drink", "price": 6, "type": "Drink", "img": "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400"},
 ]
-st.subheader("📋 KFC Menu")
-st.table(pd.DataFrame(menu))
 
-st.subheader("🤖 AI Chatbot")
+cols = st.columns(3)
+for i, item in enumerate(menu):
+    with cols[i % 3]:
+        st.image(item["img"], use_container_width=True)
+        st.subheader(item["name"])
+        st.write(f"💰 Price: {item['price']} AED | Type: {item['type']}")
+
+st.divider()
+
+st.header("🤖 AI Chatbot")
 user_input = st.text_input("Ex: I want something spicy under 20 AED")
 if user_input:
     text = user_input.lower()
-    if "spicy" in text or "badagini" in text:
-        st.success("AI Suggests: Zinger Burger - 19 AED OR Spicy Wings - 18 AED")
-    elif "family" in text or "bucket" in text:
-        st.success("AI Suggests: Family Bucket - 79 AED. Best for family!")
-    elif "budget" in text or "20" in text or "cheap" in text:
-        st.success("AI Suggests: Twister - 15 AED OR Strips - 16 AED")
+    if "spicy" in text:
+        st.success("Recommended for you: Zinger Burger + Spicy Wings! 🌶️")
+    elif "cheap" in text or "under" in text or "budget" in text:
+        st.success("Recommended for you: Pepsi + Twister Wrap - Budget Friendly! 💰")
+    elif "family" in text:
+        st.success("Recommended for you: Family Bucket (9 pc) - Best for Family! 👨‍👩‍👧‍👦")
     else:
-        st.success("AI Suggests: Most Popular: Zinger Burger - 19 AED")
+        st.success("Recommended for you: Zinger Burger - Most Popular! 🔥")
 
-st.subheader("🎯 Smart Recommendation")
-mood = st.selectbox("What do you like?", ["Spicy", "Family Meal", "Budget", "Hot Weather"])
-if mood == "Spicy":
+st.divider()
+
+st.header("🎯 Smart Recommendation")
+choice = st.selectbox("What do you like?", ["Spicy", "Mild", "Budget", "Family"])
+if choice == "Spicy":
     st.info("Recommended: Zinger + Spicy Wings")
-elif mood == "Family Meal":
-    st.info("Recommended: Family Bucket 9 pc - 79 AED")
-elif mood == "Budget":
-    st.info("Recommended: Twister - 15 AED")
+elif choice == "Mild":
+    st.info("Recommended: Twister Wrap")
+elif choice == "Budget":
+    st.info("Recommended: Twister + Pepsi")
 else:
-    st.info("Recommended: Pepsi Cold Drink + Strips")
+    st.info("Recommended: Family Bucket (9 pc)")
 
-st.subheader("📊 Kitchen Prediction")
-day = st.selectbox("Select Day", ["Friday", "Saturday", "Sunday", "Weekday"])
-if day == "Friday":
-    st.warning("Prediction: Friday 7pm-9pm, Zinger sales HIGH. Prepare 40% more chicken!")
-elif day == "Saturday":
-    st.warning("Prediction: Saturday lunch, Family Bucket sales HIGH!")
+st.divider()
+
+st.header("👨‍🍳 Kitchen Prediction")
+day = st.selectbox("Select Day", ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])
+if day in ["Friday", "Saturday", "Sunday"]:
+    st.warning(f"{day}: Friday 7pm-9pm, Zinger sales HIGH. Prepare 40% more chicken!")
 else:
-    st.warning("Prediction: Normal sales. Prepare standard quantity to avoid waste.")
-st.success("✅ Order Ready in 30 Seconds!")
+    st.success(f"{day}: Normal day. Prepare regular stock. ✅")
+
+st.write("---")
+st.write("Made with ❤️ | KFC Smart AI")
